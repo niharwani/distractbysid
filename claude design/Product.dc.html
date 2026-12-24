@@ -1,0 +1,133 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--paper:#fbf5ee;--surface-blush:#f4e1dc;--surface-pistachio:#e6ecd3;--ink:#2f2a20;--ink-muted:#6a5d4b;--sketch:#5b4535;--hairline:#e2cfc4;--border-strong:#8c7663;--rose:#a3405a;--rose-ink:#fbf5ee;--rose-soft:#e3a6b2;--moss:#45603b;--sage:#9bb08a;--butter:#f1e2a2;--sold:#8a3a32;--focus:#45603b;--shadow-paper:0 1px 2px rgba(91,69,53,0.10), 0 10px 28px rgba(91,69,53,0.10);--space-1:4px;--space-2:8px;--space-4:16px;--space-6:24px;--space-12:48px;--space-24:96px;--radius-none:0px;--radius-sm:2px;--radius-arch:999px;--font-display:"Cormorant Garamond", "Cormorant", Garamond, Georgia, serif;--font-sans:"Jost", "Futura", system-ui, sans-serif;--font-hand:"Caveat", "Segoe Print", cursive;--text-display-xl:400 88px/88px var(--font-display);--text-display-lg:400 56px/60px var(--font-display);--text-display-md:500 34px/40px var(--font-display);--text-display-italic:italic 400 26px/34px var(--font-display);--text-body:400 16px/27px var(--font-sans);--text-body-sm:400 14px/22px var(--font-sans);--text-label:500 12px/16px var(--font-sans);--text-price:400 17px/24px var(--font-sans);--text-note:500 24px/28px var(--font-hand);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>distrac.t — product</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@400;500&family=Caveat:wght@500&display=swap">
+<style>
+body{margin:0;background:#fbf5ee}
+a{color:#a3405a;text-decoration:none}a:hover{color:#7f2f45}
+.card{transition:box-shadow .25s,transform .25s}.card:hover{box-shadow:0 1px 2px rgba(91,69,53,.1),0 10px 28px rgba(91,69,53,.14);transform:translateY(-2px)}
+a:focus-visible,button:focus-visible{outline:2px solid #45603b;outline-offset:2px}
+</style>
+</helmet>
+<div style="font-family:'Jost',system-ui,sans-serif;color:#2f2a20;background:#fbf5ee;min-height:100vh;overflow:hidden">
+
+<div style="background:#f4e1dc;color:#45603b;text-align:center;padding:10px 16px;font-size:11px;letter-spacing:0.22em">DISPATCH TIME 7–10 DAYS · NO URGENT ORDERS, PLEASE</div>
+<header style="max-width:1240px;margin:0 auto;padding:28px 32px 0">
+<nav style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;font-size:12px;font-weight:500;letter-spacing:0.22em">
+<div style="display:flex;flex-wrap:wrap;gap:32px;flex:1 1 280px"><a href="Shop.dc.html" style="color:#2f2a20">SHOP</a><a href="Outfits.dc.html" style="color:#2f2a20">OUTFITS</a><a href="Shop.dc.html" style="color:#2f2a20">BUNDLES</a></div>
+<a href="Main.dc.html" style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:44px;letter-spacing:0;color:#2f2a20;line-height:1">distrac<span style="color:#a3405a">.</span>t</a>
+<div style="display:flex;flex-wrap:wrap;gap:32px;flex:1 1 280px;justify-content:flex-end"><a href="About.dc.html" style="color:#2f2a20">ABOUT</a><a href="About.dc.html#reviews" style="color:#2f2a20">REVIEWS</a><a href="Bag.dc.html" style="color:#2f2a20">BAG ({{bagCount}})</a></div>
+</nav>
+<div style="height:1px;background:#e2cfc4;margin-top:28px"></div>
+</header>
+
+<main style="max-width:1240px;margin:0 auto;padding:40px 32px 96px">
+<p style="font-size:11px;letter-spacing:0.22em;color:#6a5d4b;margin:0 0 32px"><a href="Shop.dc.html" style="color:#6a5d4b">SHOP</a> / BANGLES / ROSE LACQUER PEONY TRIO</p>
+
+<div style="display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start">
+<div style="flex:1 1 520px;min-width:0;display:flex;gap:16px">
+<div style="display:flex;flex-direction:column;gap:12px;flex:0 0 84px">
+<sc-for list="{{thumbs}}" as="t" hint-placeholder-count="4">
+<button onClick="{{t.pick}}" aria-label="{{t.label}}" style="padding:4px;border:1px solid {{t.ring}};background:#fbf5ee;cursor:pointer">
+<img src="{{t.img}}" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;display:block">
+</button>
+</sc-for>
+</div>
+<div style="flex:1;min-width:0;border:1.5px solid #5b4535;border-radius:999px 999px 0 0;padding:12px;background:#f4e1dc;position:relative">
+<img src="{{main}}" alt="Rose lacquer peony bangles" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 0 0;display:block">
+<span style="position:absolute;bottom:-18px;right:24px;font-family:'Caveat',cursive;font-size:28px;color:#a3405a;background:#fbf5ee;padding:0 10px;transform:rotate(-4deg)">only one, ever</span>
+</div>
+</div>
+
+<div style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:24px;padding-top:24px">
+<div>
+<p style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:22px;color:#45603b;margin:0">hand-painted lacquer</p>
+<h1 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:52px;line-height:56px;margin:8px 0 16px">Rose lacquer peony trio</h1>
+<div style="font-size:20px;letter-spacing:0.04em">₹ [price]</div>
+</div>
+<p style="font-size:16px;line-height:27px;margin:0">Three wide bangles in deep rose-red lacquer, painted with gold-edged peonies and leaves. Worn together they make a full, warm stack; apart, each one holds its own.</p>
+
+<div>
+<div style="display:flex;justify-content:space-between;padding:14px 0;font-size:15px;border-top:1px solid #e2cfc4"><span style="color:#6a5d4b">Pieces</span><span>3 bangles</span></div>
+<div style="display:flex;justify-content:space-between;padding:14px 0;font-size:15px;border-top:1px solid #e2cfc4"><span style="color:#6a5d4b">Material</span><span>[material]</span></div>
+<div style="display:flex;justify-content:space-between;padding:14px 0;font-size:15px;border-top:1px solid #e2cfc4"><span style="color:#6a5d4b">Inner diameter</span><span>[size]</span></div>
+<div style="display:flex;justify-content:space-between;padding:14px 0;font-size:15px;border-top:1px solid #e2cfc4;border-bottom:1px solid #e2cfc4"><span style="color:#6a5d4b">Condition</span><span>vintage, [condition notes]</span></div>
+</div>
+
+<sc-if value="{{notAdded}}" hint-placeholder-val="{{true}}">
+<button onClick="{{add}}" style="font-family:'Jost',sans-serif;background:#a3405a;color:#fbf5ee;border:0;border-radius:999px;min-height:60px;font-size:12px;font-weight:500;letter-spacing:0.22em;cursor:pointer">ADD TO BAG</button>
+</sc-if>
+<sc-if value="{{added}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+<span style="font-family:'Caveat',cursive;font-size:26px;color:#45603b">it's yours while it's in your bag ♡</span>
+<a href="Bag.dc.html" style="background:#a3405a;color:#fbf5ee;border-radius:999px;padding:18px 36px;font-size:12px;font-weight:500;letter-spacing:0.22em">VIEW BAG</a>
+</div>
+</sc-if>
+
+<div style="background:#e6ecd3;padding:22px 24px;display:flex;flex-direction:column;gap:6px">
+<div style="font-size:11px;letter-spacing:0.22em;color:#45603b">SHIPPING</div>
+<div style="font-size:15px;line-height:25px">Wrapped by hand and dispatched in 7–10 days. We can't take urgent orders.</div>
+</div>
+<a href="Outfits.dc.html" style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:21px;color:#45603b">see it styled in an outfit →</a>
+</div>
+</div>
+
+<section style="margin-top:112px">
+<div style="text-align:center;margin-bottom:40px">
+<svg width="200" height="24" viewBox="0 0 200 24" fill="none" aria-hidden="true"><path d="M100 12 C84 2 68 22 52 12 S20 4 4 12 M100 12 C116 2 132 22 148 12 S180 4 196 12" stroke="#5b4535" stroke-width="1.3" stroke-linecap="round"/><circle cx="100" cy="12" r="4" fill="#e3a6b2" stroke="#5b4535"/></svg>
+<h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:44px;line-height:50px;margin:12px 0 0">you might also love</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px">
+<sc-for list="{{more}}" as="p" hint-placeholder-count="4">
+<a class="card" href="Product.dc.html" style="display:block;background:{{p.mat}};padding:14px 14px 18px;color:#2f2a20">
+<img src="{{p.img}}" alt="{{p.name}}" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:14px"><span style="font-family:'Cormorant Garamond',Georgia,serif;font-size:22px">{{p.name}}</span><span style="font-size:14px;white-space:nowrap">₹ [price]</span></div>
+</a>
+</sc-for>
+</div>
+</section>
+</main>
+
+<footer style="background:#45603b;color:#fbf5ee">
+<div style="max-width:1240px;margin:0 auto;padding:48px 32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px">
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:40px;line-height:1">distrac<span style="color:#e3a6b2">.</span>t</div>
+<div style="display:flex;flex-wrap:wrap;gap:32px;font-size:12px;letter-spacing:0.22em"><a href="Shop.dc.html" style="color:#fbf5ee">SHOP</a><a href="Outfits.dc.html" style="color:#fbf5ee">OUTFITS</a><a href="https://instagram.com/distrac.t" style="color:#fbf5ee">INSTAGRAM</a></div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+  state = { pic: 0, added: false };
+  renderVals() {
+    const B = (id) => '/_blob/' + id;
+    const pics = ['8d62826cfdd3d333edd2d915e20e0b86', '69185ce2a8fd62c4d2a2cd07e2a17d36', 'cd6e178749daeb84c9ade36aa504e483', '161d69f1f5d5c5410ed8a0f05a15be76'].map(B);
+    return {
+      main: pics[this.state.pic],
+      thumbs: pics.map((img, i) => ({ img, label: 'Show photo ' + (i + 1), ring: i === this.state.pic ? '#a3405a' : '#e2cfc4', pick: () => this.setState({ pic: i }) })),
+      added: this.state.added,
+      notAdded: !this.state.added,
+      add: () => this.setState({ added: true }),
+      bagCount: this.state.added ? 3 : 2,
+      more: [
+        { name: 'Green enamel peony bangle', mat: '#e6ecd3', img: B('957cade635d11b603b04e0d090ceed3c') },
+        { name: 'Gold-line lacquer bangles', mat: '#f4e1dc', img: B('69185ce2a8fd62c4d2a2cd07e2a17d36') },
+        { name: 'Black floral & wood cuffs', mat: '#e6ecd3', img: B('cd6e178749daeb84c9ade36aa504e483') },
+        { name: 'Blue flower & teal stack', mat: '#f4e1dc', img: B('de2cb63292c20312d79d9ed72b7bfd5f') }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

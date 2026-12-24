@@ -1,0 +1,67 @@
+/* Post body — Tiptap-generated HTML rendered in the storefront. Kept scoped to
+   `.blog-body` so the admin-only Tiptap editor CSS stays untouched. */
+
+.blog-body {
+  font-size: 17px;
+  line-height: 29px;
+  color: var(--ink);
+  font-family: var(--font-sans), "Jost", system-ui, sans-serif;
+}
+.blog-body h1,
+.blog-body h2,
+.blog-body h3 {
+  font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  margin: 40px 0 14px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.blog-body h1 { font-size: 40px; }
+.blog-body h2 { font-size: 30px; }
+.blog-body h3 { font-size: 22px; }
+.blog-body p { margin: 16px 0; }
+.blog-body ul,
+.blog-body ol { padding-left: 28px; margin: 16px 0; }
+.blog-body li { margin: 6px 0; }
+.blog-body blockquote {
+  border-left: 3px solid var(--rose);
+  padding-left: 18px;
+  margin: 24px 0;
+  font-style: italic;
+  color: var(--ink-muted);
+  font-size: 19px;
+  line-height: 30px;
+}
+.blog-body hr {
+  border: 0;
+  height: 1px;
+  background: var(--hairline);
+  margin: 40px 0;
+}
+.blog-body a {
+  color: var(--rose);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.blog-body img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 24px 0;
+  border-radius: 2px;
+}
+.blog-body code {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 90%;
+  background: var(--surface-blush);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+.blog-body pre {
+  background: var(--surface-blush);
+  padding: 16px;
+  border-radius: 4px;
+  overflow-x: auto;
+  margin: 24px 0;
+}
+.blog-body strong { font-weight: 600; }

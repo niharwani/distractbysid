@@ -1,0 +1,78 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1439,
+      "h": 3600,
+      "title": "Home",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Shop.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1410,
+      "h": 2615,
+      "title": "Shop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Product.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1441,
+      "h": 1907,
+      "title": "Product",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Bag.dc.html",
+      "x": 4560,
+      "y": 0,
+      "w": 1431,
+      "h": 954,
+      "title": "Bag & checkout",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "About.dc.html",
+      "x": 6080,
+      "y": 0,
+      "w": 1436,
+      "h": 2200,
+      "title": "About & reviews",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Outfits.dc.html",
+      "x": 7596,
+      "y": 0,
+      "w": 1434,
+      "h": 2620,
+      "title": "Outfits",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "flow",
+      "x": 0,
+      "y": -320,
+      "w": 240,
+      "maxW": 7520,
+      "text": "distrac.t — shop pages",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

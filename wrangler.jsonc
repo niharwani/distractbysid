@@ -1,0 +1,47 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "distract",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-03-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".open-next/assets"
+  },
+  "observability": {
+    "enabled": true
+  },
+
+  // D1 — created 2026-11-28 via `wrangler d1 create distract-db` (APAC region)
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "distract-db",
+      "database_id": "5222b167-3e6d-42c4-bfe5-b86c2b3239db",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // R2 — bucket distract-media created 2026-11-30, public access enabled.
+  "r2_buckets": [
+    {
+      "binding": "R2",
+      "bucket_name": "distract-media"
+    }
+  ],
+
+  // Queues — bindings deferred. OpenNext on Cloudflare bundles a single
+  // Worker entry without a queue() export, so a native consumer would need a
+  // sibling Worker deployment. Phase 4b uses client-driven chunked HTTP commit
+  // instead — same resilience, visible progress, no second Worker to operate.
+  // Re-enable here if bulk imports ever outgrow the chunked approach.
+
+  "vars": {
+    "R2_PUBLIC_URL": "https://pub-07348886ef494a61a47e5123b15b5892.r2.dev",
+    "FIREBASE_PROJECT_ID": "distractwebsite"
+  }
+
+  // Secrets (set via `wrangler secret put <NAME>`):
+  //   SESSION_COOKIE_SECRET    — HMAC key for signed session cookies  (pushed 2026-11-28)
+  //   RESEND_API_KEY           — for transactional email               (not yet)
+}

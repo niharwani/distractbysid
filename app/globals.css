@@ -1,0 +1,712 @@
+:root {
+  /* colors */
+  --paper: #fbf5ee;
+  --surface-blush: #f4e1dc;
+  --surface-pistachio: #e6ecd3;
+  --ink: #2f2a20;
+  --ink-muted: #6a5d4b;
+  --sketch: #5b4535;
+  --hairline: #e2cfc4;
+  --border-strong: #8c7663;
+  --rose: #a3405a;
+  --rose-ink: #fbf5ee;
+  --rose-soft: #e3a6b2;
+  --moss: #45603b;
+  --sage: #9bb08a;
+  --butter: #f1e2a2;
+  --sold: #8a3a32;
+  --focus: #45603b;
+
+  /* shadow */
+  --shadow-paper: 0 1px 2px rgba(91, 69, 53, 0.1), 0 10px 28px rgba(91, 69, 53, 0.1);
+  --shadow-paper-hover: 0 1px 2px rgba(91, 69, 53, 0.1), 0 10px 28px rgba(91, 69, 53, 0.14);
+
+  /* spacing (reference; used inline where needed) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-12: 48px;
+  --space-24: 96px;
+
+  /* radii */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-arch: 999px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), "Jost", "Futura", system-ui, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--rose);
+  text-decoration: none;
+}
+a:hover {
+  color: #7f2f45;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ---------- typography helpers ---------- */
+.display {
+  font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
+}
+.hand {
+  font-family: var(--font-hand), "Caveat", "Segoe Print", cursive;
+}
+.label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+}
+.label-sm {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+}
+.eyebrow {
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: 24px;
+  color: var(--rose);
+  margin: 0;
+}
+.eyebrow.moss {
+  color: var(--moss);
+}
+
+/* ---------- layout ---------- */
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.container-narrow {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ---------- announcement bar ---------- */
+.announcement {
+  background: var(--surface-blush);
+  color: var(--moss);
+  text-align: center;
+  padding: 10px 16px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+}
+
+/* ---------- site header ---------- */
+.site-header {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px 32px 0;
+}
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+}
+.site-nav a {
+  color: var(--ink);
+}
+.site-nav a.active {
+  color: var(--rose);
+  border-bottom: 1px solid var(--rose);
+  padding-bottom: 3px;
+}
+.site-nav-left,
+.site-nav-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  flex: 1 1 280px;
+}
+.site-nav-right {
+  justify-content: flex-end;
+}
+.wordmark {
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: 44px;
+  letter-spacing: 0;
+  color: var(--ink);
+  line-height: 1;
+}
+.wordmark .dot {
+  color: var(--rose);
+}
+.hairline {
+  height: 1px;
+  background: var(--hairline);
+  margin-top: 28px;
+}
+
+/* ---------- footer ---------- */
+.site-footer {
+  background: var(--moss);
+  color: var(--paper);
+}
+.site-footer a {
+  color: var(--paper);
+}
+.footer-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 48px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+.footer-inner.tall {
+  padding: 64px 32px;
+  align-items: flex-start;
+}
+.footer-wordmark {
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: 40px;
+  line-height: 1;
+}
+.footer-wordmark.big {
+  font-size: 44px;
+}
+.footer-wordmark .dot {
+  color: var(--rose-soft);
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 36px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  cursor: pointer;
+  border: 0;
+  min-height: 56px;
+  transition: filter 0.2s;
+  text-decoration: none;
+}
+.btn:hover {
+  filter: brightness(0.95);
+}
+.btn-primary {
+  background: var(--rose);
+  color: var(--paper);
+}
+.btn-primary:hover {
+  color: var(--paper);
+}
+.btn-moss {
+  background: var(--moss);
+  color: var(--paper);
+}
+.btn-moss:hover {
+  color: var(--paper);
+}
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--moss);
+  color: var(--moss);
+  padding: 17px 36px;
+}
+.btn-outline:hover {
+  color: var(--moss);
+}
+.btn-block {
+  width: 100%;
+  min-height: 60px;
+}
+
+/* ---------- chip / filter button ---------- */
+.chip {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--ink);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.chip:hover {
+  background: rgba(163, 64, 90, 0.08);
+}
+.chip.on {
+  background: var(--rose);
+  color: var(--paper);
+  border-color: var(--rose);
+}
+.chip.on-moss {
+  background: var(--moss);
+  color: var(--paper);
+  border-color: var(--moss);
+}
+
+/* ---------- product card ---------- */
+.card {
+  display: block;
+  color: var(--ink);
+  padding: 14px 14px 20px;
+  position: relative;
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+.card:hover {
+  color: var(--ink);
+  box-shadow: var(--shadow-paper-hover);
+  transform: translateY(-2px);
+}
+.card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
+.card .name {
+  font-family: var(--font-display), serif;
+  font-size: 24px;
+  line-height: 28px;
+  margin-top: 16px;
+}
+.card .meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 14px;
+}
+.card .meta .kind {
+  color: var(--ink-muted);
+}
+.card .meta .price {
+  letter-spacing: 0.04em;
+}
+.card .note-chip {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  font-family: var(--font-hand), cursive;
+  font-size: 22px;
+  background: var(--paper);
+  padding: 0 12px;
+  border-radius: 999px;
+  color: var(--rose);
+}
+.card .note-chip.on-blush {
+  background: var(--surface-blush);
+}
+
+/* ---------- arched frame ---------- */
+.arch-frame {
+  border: 1.5px solid var(--sketch);
+  border-radius: 999px 999px 0 0;
+  padding: 10px;
+}
+.arch-frame.thick {
+  padding: 12px;
+}
+.arch-frame img,
+.arch {
+  border-radius: 999px 999px 0 0;
+}
+
+/* ---------- section helpers ---------- */
+.band {
+  width: 100%;
+}
+.band.pistachio {
+  background: var(--surface-pistachio);
+}
+.band.blush {
+  background: var(--surface-blush);
+}
+
+/* ---------- forms ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  font-weight: 500;
+}
+.field input,
+.field textarea {
+  font: 16px var(--font-sans), "Jost", sans-serif;
+  letter-spacing: 0;
+  min-height: 50px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.field textarea {
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+/* ---------- misc ---------- */
+.full-stop {
+  color: var(--rose);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* ---------- splash (first visit) ---------- */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--paper);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  opacity: 1;
+  transition: opacity 520ms ease, visibility 520ms ease;
+}
+.splash.in {
+  opacity: 1;
+}
+.splash.out {
+  opacity: 0;
+  visibility: hidden;
+}
+.splash > svg {
+  opacity: 0;
+  animation: splashVineIn 900ms cubic-bezier(0.22, 1, 0.36, 1) 100ms forwards;
+}
+.splash > svg:nth-of-type(2) {
+  animation-delay: 220ms;
+}
+.splash-stage {
+  text-align: center;
+  padding: 0 32px;
+  max-width: 780px;
+}
+.splash-eyebrow {
+  font-style: italic;
+  font-size: 26px;
+  color: var(--rose);
+  margin: 0 0 14px;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: splashRise 700ms cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
+}
+.splash-wordmark {
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(72px, 12vw, 148px);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--ink);
+  margin: 0;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: splashRise 900ms cubic-bezier(0.22, 1, 0.36, 1) 320ms forwards;
+}
+.splash-wordmark .dot {
+  color: var(--rose);
+  display: inline-block;
+  opacity: 0;
+  animation: splashDot 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 1080ms forwards;
+}
+.splash-tag {
+  font-style: italic;
+  font-size: 22px;
+  color: var(--ink-muted);
+  margin: 18px 0 0;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: splashRise 700ms cubic-bezier(0.22, 1, 0.36, 1) 760ms forwards;
+}
+.splash-rule {
+  width: 240px;
+  height: 1px;
+  background: var(--hairline);
+  margin: 32px auto 0;
+  overflow: hidden;
+}
+.splash-rule span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--rose);
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: splashFill 1500ms cubic-bezier(0.65, 0, 0.35, 1) 400ms forwards;
+}
+
+@keyframes splashRise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes splashVineIn {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes splashDot {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.6);
+  }
+  60% {
+    transform: translateY(2px) scale(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes splashFill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* No-flash on return visits: inline <head> script tags <html> if the splash
+   has already been seen this session. */
+.splash-seen .splash {
+  display: none !important;
+}
+
+/* ---------- page transitions ---------- */
+.page-enter {
+  animation: pageEnter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- route interstitial (central rose line-draw) ---------- */
+.route-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: var(--paper);
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+.route-screen.in {
+  animation: routeScreenIn 360ms ease forwards;
+  pointer-events: auto;
+}
+.route-screen.out {
+  animation: routeScreenOut 520ms ease forwards;
+}
+@keyframes routeScreenIn {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes routeScreenOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Paper grain overlay — inline SVG turbulence tiled as background, warm-brown tinted. */
+.route-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.38;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27260%27%20height%3D%27260%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.85%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200.38%200%200%200%200%200.27%200%200%200%200%200.2%200%200%200%200.3%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E");
+}
+
+.route-screen-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--sketch);
+  width: clamp(300px, 42vw, 420px);
+  aspect-ratio: 3 / 4;
+  display: grid;
+  place-items: center;
+}
+.rose-sketch {
+  display: block;
+  width: clamp(200px, 32vw, 300px);
+  height: auto;
+  position: relative;
+  z-index: 1;
+}
+.rose-sketch .r {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+/* Watercolor wash blobs behind the sketch — organic (non-circle) border-radii and heavy
+   blur so they read as painted washes rather than discs. */
+.blob {
+  position: absolute;
+  filter: blur(34px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.blob-rose {
+  width: 58%;
+  height: 46%;
+  top: 4%;
+  left: -2%;
+  background: var(--rose-soft);
+  border-radius: 68% 32% 76% 24% / 52% 68% 32% 48%;
+}
+.blob-sage {
+  width: 54%;
+  height: 52%;
+  bottom: 2%;
+  right: -2%;
+  background: var(--sage);
+  border-radius: 38% 62% 28% 72% / 64% 36% 64% 36%;
+}
+.blob-butter {
+  width: 36%;
+  height: 32%;
+  top: 46%;
+  right: 8%;
+  background: var(--butter);
+  border-radius: 54% 46% 62% 38% / 42% 58% 42% 58%;
+}
+
+.route-screen.in .blob {
+  animation: blobIn 720ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.route-screen.in .blob-rose   { animation-delay:  60ms; }
+.route-screen.in .blob-sage   { animation-delay: 180ms; }
+.route-screen.in .blob-butter { animation-delay: 300ms; }
+
+@keyframes blobIn {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  to {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+}
+
+/* Progressive draw — each stroke reveals in sequence. Totals ~1900ms. */
+.route-screen.in .rose-sketch .r-stem   { animation: roseDraw 320ms ease-out   40ms forwards; }
+.route-screen.in .rose-sketch .r-leaf-l { animation: roseDraw 420ms ease-out  200ms forwards; }
+.route-screen.in .rose-sketch .r-leaf-r { animation: roseDraw 420ms ease-out  340ms forwards; }
+.route-screen.in .rose-sketch .r-cup    { animation: roseDraw 680ms ease-out  500ms forwards; }
+.route-screen.in .rose-sketch .r-p1     { animation: roseDraw 300ms ease-out  960ms forwards; }
+.route-screen.in .rose-sketch .r-p2     { animation: roseDraw 300ms ease-out 1080ms forwards; }
+.route-screen.in .rose-sketch .r-p3     { animation: roseDraw 300ms ease-out 1220ms forwards; }
+.route-screen.in .rose-sketch .r-p4     { animation: roseDraw 300ms ease-out 1340ms forwards; }
+.route-screen.in .rose-sketch .r-swirl  { animation: roseDraw 380ms ease-out 1460ms forwards; }
+.route-screen.in .rose-sketch .r-center { animation: roseDraw 200ms ease-out 1700ms forwards; }
+
+@keyframes roseDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash,
+  .splash > svg,
+  .splash-eyebrow,
+  .splash-wordmark,
+  .splash-wordmark .dot,
+  .splash-tag,
+  .splash-rule span,
+  .page-enter,
+  .route-screen,
+  .rose-sketch .r,
+  .blob {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .blob {
+    opacity: 0.55 !important;
+  }
+  .splash-rule span {
+    transform: scaleX(1) !important;
+  }
+  .rose-sketch .r {
+    stroke-dashoffset: 0 !important;
+  }
+  .route-screen-center {
+    transform: translate(-50%, -50%) !important;
+  }
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--paper:#fbf5ee;--surface-blush:#f4e1dc;--surface-pistachio:#e6ecd3;--ink:#2f2a20;--ink-muted:#6a5d4b;--sketch:#5b4535;--hairline:#e2cfc4;--border-strong:#8c7663;--rose:#a3405a;--rose-ink:#fbf5ee;--rose-soft:#e3a6b2;--moss:#45603b;--sage:#9bb08a;--butter:#f1e2a2;--sold:#8a3a32;--focus:#45603b;--shadow-paper:0 1px 2px rgba(91,69,53,0.10), 0 10px 28px rgba(91,69,53,0.10);--space-1:4px;--space-2:8px;--space-4:16px;--space-6:24px;--space-12:48px;--space-24:96px;--radius-none:0px;--radius-sm:2px;--radius-arch:999px;--font-display:"Cormorant Garamond", "Cormorant", Garamond, Georgia, serif;--font-sans:"Jost", "Futura", system-ui, sans-serif;--font-hand:"Caveat", "Segoe Print", cursive;--text-display-xl:400 88px/88px var(--font-display);--text-display-lg:400 56px/60px var(--font-display);--text-display-md:500 34px/40px var(--font-display);--text-display-italic:italic 400 26px/34px var(--font-display);--text-body:400 16px/27px var(--font-sans);--text-body-sm:400 14px/22px var(--font-sans);--text-label:500 12px/16px var(--font-sans);--text-price:400 17px/24px var(--font-sans);--text-note:500 24px/28px var(--font-hand);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>distrac.t — bag and checkout</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@400;500&family=Caveat:wght@500&display=swap">
+<style>
+body{margin:0;background:#fbf5ee}
+a{color:#a3405a;text-decoration:none}a:hover{color:#7f2f45}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #45603b;outline-offset:2px}
+</style>
+</helmet>
+<div style="font-family:'Jost',system-ui,sans-serif;color:#2f2a20;background:#fbf5ee;min-height:100vh">
+
+<div style="background:#f4e1dc;color:#45603b;text-align:center;padding:10px 16px;font-size:11px;letter-spacing:0.22em">DISPATCH TIME 7–10 DAYS · NO URGENT ORDERS, PLEASE</div>
+<header style="max-width:1240px;margin:0 auto;padding:28px 32px 0">
+<nav style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
+<a href="Shop.dc.html" style="font-size:12px;font-weight:500;letter-spacing:0.22em;flex:1 1 200px">← KEEP BROWSING</a>
+<a href="Main.dc.html" style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:44px;color:#2f2a20;line-height:1">distrac<span style="color:#a3405a">.</span>t</a>
+<span style="flex:1 1 200px"></span>
+</nav>
+<div style="height:1px;background:#e2cfc4;margin-top:28px"></div>
+</header>
+
+<main style="max-width:1120px;margin:0 auto;padding:48px 32px 96px">
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px;font-size:11px;letter-spacing:0.22em;margin-bottom:48px">
+<span style="color:{{s1}}">1 · BAG</span><span style="color:#8c7663">—</span><span style="color:{{s2}}">2 · DETAILS</span><span style="color:#8c7663">—</span><span style="color:{{s3}}">3 · DONE</span>
+</div>
+
+<sc-if value="{{showDone}}" hint-placeholder-val="{{false}}">
+<div style="background:#e6ecd3;padding:72px 48px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;border:1.5px solid #5b4535;outline:1px solid #e6ecd3;outline-offset:8px">
+<svg width="72" height="72" viewBox="-36 -36 72 72" aria-hidden="true"><g fill="#e3a6b2" stroke="#5b4535" stroke-width="1.2"><circle cx="0" cy="-14" r="11"/><circle cx="13.3" cy="-4.3" r="11"/><circle cx="8.2" cy="11.3" r="11"/><circle cx="-8.2" cy="11.3" r="11"/><circle cx="-13.3" cy="-4.3" r="11"/><circle r="6" fill="#f1e2a2"/></g></svg>
+<p style="font-size:11px;letter-spacing:0.22em;color:#45603b;margin:0">ORDER [#0000]</p>
+<h1 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:60px;line-height:64px;margin:0">thank you — it's <em style="color:#a3405a">yours</em>.</h1>
+<p style="color:#6a5d4b;font-size:16px;line-height:27px;margin:0;max-width:480px">We'll wrap your treasures by hand and dispatch them in 7–10 days. You'll get a message with tracking once they're on their way.</p>
+<a href="Main.dc.html" style="margin-top:16px;background:#45603b;color:#fbf5ee;padding:18px 36px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:0.22em">BACK TO THE GARDEN</a>
+</div>
+</sc-if>
+
+<sc-if value="{{notDone}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+<div style="flex:999 1 520px;min-width:0">
+
+<sc-if value="{{showBag}}" hint-placeholder-val="{{true}}">
+<h1 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:60px;line-height:64px;margin:0 0 32px">your bag</h1>
+<sc-for list="{{items}}" as="it" hint-placeholder-count="2">
+<div style="display:flex;gap:24px;align-items:center;padding:24px 0;border-top:1px solid #e2cfc4">
+<div style="background:#f4e1dc;padding:8px;flex:none"><img src="{{it.img}}" alt="{{it.name}}" style="width:104px;height:128px;object-fit:cover;display:block"></div>
+<div style="flex:1;min-width:0">
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;line-height:30px">{{it.name}}</div>
+<div style="font-size:14px;color:#6a5d4b;margin-top:4px">{{it.kind}} · <span style="font-family:'Caveat',cursive;font-size:20px;color:#45603b">one of one</span></div>
+<button onClick="{{it.remove}}" style="margin-top:6px;background:none;border:0;padding:8px 0;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.18em;color:#a3405a;cursor:pointer;text-decoration:underline">REMOVE</button>
+</div>
+<div style="font-size:16px;letter-spacing:0.04em">₹ [price]</div>
+</div>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
+<p style="font-size:16px;color:#6a5d4b;padding:24px 0;border-top:1px solid #e2cfc4">Your bag is empty. <a href="Shop.dc.html">Wander the drawer</a>.</p>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{showDetails}}" hint-placeholder-val="{{false}}">
+<h1 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:60px;line-height:64px;margin:0 0 32px">where should it go?</h1>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
+<label style="display:flex;flex-direction:column;gap:8px;font-size:11px;letter-spacing:0.18em">FULL NAME<input type="text" autocomplete="name" style="font:16px 'Jost',sans-serif;letter-spacing:0;min-height:50px;padding:0 14px;border:1px solid #8c7663;border-radius:2px;background:#fbf5ee;color:#2f2a20"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:11px;letter-spacing:0.18em">PHONE (WHATSAPP)<input type="tel" autocomplete="tel" style="font:16px 'Jost',sans-serif;letter-spacing:0;min-height:50px;padding:0 14px;border:1px solid #8c7663;border-radius:2px;background:#fbf5ee;color:#2f2a20"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:11px;letter-spacing:0.18em;grid-column:span 2">EMAIL<input type="email" autocomplete="email" style="font:16px 'Jost',sans-serif;letter-spacing:0;min-height:50px;padding:0 14px;border:1px solid #8c7663;border-radius:2px;background:#fbf5ee;color:#2f2a20"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:11px;letter-spacing:0.18em;grid-column:span 2">ADDRESS<textarea rows="3" autocomplete="street-address" style="font:16px 'Jost',sans-serif;letter-spacing:0;padding:12px 14px;border:1px solid #8c7663;border-radius:2px;background:#fbf5ee;color:#2f2a20;resize:vertical"></textarea></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:11px;letter-spacing:0.18em">CITY<input type="text" autocomplete="address-level2" style="font:16px 'Jost',sans-serif;letter-spacing:0;min-height:50px;padding:0 14px;border:1px solid #8c7663;border-radius:2px;background:#fbf5ee;color:#2f2a20"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:11px;letter-spacing:0.18em">PIN CODE<input type="text" inputmode="numeric" autocomplete="postal-code" style="font:16px 'Jost',sans-serif;letter-spacing:0;min-height:50px;padding:0 14px;border:1px solid #8c7663;border-radius:2px;background:#fbf5ee;color:#2f2a20"></label>
+</div>
+<p style="font-size:14px;line-height:22px;color:#6a5d4b;margin:24px 0 0">Payment: [payment method — e.g. UPI / card via your payment provider].</p>
+<button onClick="{{back}}" style="margin-top:12px;background:none;border:0;padding:8px 0;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.18em;color:#a3405a;cursor:pointer;text-decoration:underline">← BACK TO BAG</button>
+</sc-if>
+</div>
+
+<aside style="flex:1 1 320px;min-width:0;background:#f4e1dc;padding:32px;display:flex;flex-direction:column;gap:16px;box-shadow:0 1px 2px rgba(91,69,53,.1),0 10px 28px rgba(91,69,53,.1)">
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:32px">summary</div>
+<div style="display:flex;justify-content:space-between;font-size:15px"><span style="color:#6a5d4b">{{count}} pieces</span><span>₹ [subtotal]</span></div>
+<div style="display:flex;justify-content:space-between;font-size:15px"><span style="color:#6a5d4b">Shipping</span><span>₹ [shipping]</span></div>
+<div style="display:flex;justify-content:space-between;font-size:18px;font-weight:500;border-top:1px solid #d8bdb4;padding-top:16px"><span>Total</span><span>₹ [total]</span></div>
+<button onClick="{{next}}" style="font-family:'Jost',sans-serif;background:#a3405a;color:#fbf5ee;border:0;border-radius:999px;min-height:60px;font-size:12px;font-weight:500;letter-spacing:0.22em;cursor:pointer;margin-top:8px">{{cta}}</button>
+<p style="font-family:'Caveat',cursive;font-size:21px;line-height:24px;color:#45603b;margin:0;text-align:center">dispatch in 7–10 days ~ no urgent orders</p>
+</aside>
+</div>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  state = { step: 'bag', gone: [] };
+  renderVals() {
+    const B = (id) => '/_blob/' + id;
+    const step = this.state.step;
+    const items = [
+      { id: 'a', name: 'Rose lacquer peony trio', kind: 'bangles · set of 3', img: B('8d62826cfdd3d333edd2d915e20e0b86') },
+      { id: 'b', name: 'Teal beaded frame purse', kind: 'bag', img: B('0e09bae9dedb3961b93af127335bb61b') }
+    ].filter((it) => !this.state.gone.includes(it.id)).map((it) => ({ ...it, remove: () => this.setState({ gone: [...this.state.gone, it.id] }) }));
+    const on = '#a3405a', off = '#6a5d4b';
+    return {
+      items, count: items.length, empty: items.length === 0,
+      showBag: step === 'bag', showDetails: step === 'details', showDone: step === 'done', notDone: step !== 'done',
+      s1: step === 'bag' ? on : off, s2: step === 'details' ? on : off, s3: step === 'done' ? on : off,
+      cta: step === 'bag' ? 'CHECKOUT' : 'PLACE ORDER',
+      next: () => { if (items.length) this.setState({ step: step === 'bag' ? 'details' : 'done' }); },
+      back: () => this.setState({ step: 'bag' })
+    };
+  }
+}
+</script>
+</body>
+</html>
