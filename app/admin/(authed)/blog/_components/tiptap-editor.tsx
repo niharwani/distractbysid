@@ -6,6 +6,7 @@ import Link from "@tiptap/extension-link";
 import Image from "@tiptap/extension-image";
 import Placeholder from "@tiptap/extension-placeholder";
 import { useEffect, useRef, useState } from "react";
+import { preprocessImageForUpload, jpegFilename } from "@/lib/media/client-prep";
 
 // A custom-skin Tiptap editor. All toolbar UI is ours; Tiptap is just the
 // contenteditable engine. Emits HTML + JSON back to the parent form via
@@ -74,13 +75,14 @@ export function TiptapEditor({
   async function uploadImage(file: File) {
     setUploading(true);
     try {
+      const blob = await preprocessImageForUpload(file);
       const fd = new FormData();
-      fd.append("file", file);
+      fd.append("file", blob, jpegFilename(file.name));
       fd.append("prefix", "blog");
       const res = await fetch("/api/admin/media/upload", { method: "POST", body: fd });
       if (!res.ok) {
         const body = await res.json().catch(() => ({ error: `upload failed (${res.status})` }));
-        throw new Error(body.error || "upload failed");
+        throw new Error(body.error || `upload failed (${res.status})`);
       }
       const data = (await res.json()) as { url: string };
       editor!.chain().focus().setImage({ src: data.url, alt: file.name.replace(/\.[^.]+$/, "") }).run();
@@ -115,7 +117,7 @@ export function TiptapEditor({
         <input
           ref={fileRef}
           type="file"
-          accept="image/*"
+          accept="image/*,.heic,.heif"
           style={{ display: "none" }}
           onChange={(e) => {
             const f = e.target.files?.[0];

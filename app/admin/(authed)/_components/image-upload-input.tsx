@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { preprocessImageForUpload, jpegFilename } from "@/lib/media/client-prep";
 
 interface Props {
   name: string;
@@ -23,13 +24,14 @@ export function ImageUploadInput({ name, defaultValue = "", placeholder = "https
     setErr(null);
     setUploading(true);
     try {
+      const blob = await preprocessImageForUpload(file);
       const fd = new FormData();
-      fd.append("file", file);
+      fd.append("file", blob, jpegFilename(file.name));
       fd.append("prefix", prefix);
       const res = await fetch("/api/admin/media/upload", { method: "POST", body: fd });
       if (!res.ok) {
         const body = await res.json().catch(() => ({ error: `upload failed (${res.status})` }));
-        throw new Error(body.error || "upload failed");
+        throw new Error(body.error || `upload failed (${res.status})`);
       }
       const data = (await res.json()) as { url: string };
       setValue(data.url);
@@ -63,7 +65,7 @@ export function ImageUploadInput({ name, defaultValue = "", placeholder = "https
         <input
           ref={fileRef}
           type="file"
-          accept="image/*"
+          accept="image/*,.heic,.heif"
           style={{ display: "none" }}
           onChange={(e) => {
             const f = e.target.files?.[0];

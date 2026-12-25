@@ -39,7 +39,7 @@ export function VariantsPanel({ productId, variants }: { productId: number; vari
                 </label>
                 <label style={{ fontSize: 11, color: "var(--admin-text-dim)" }}>
                   Price override (₹)
-                  <input name="price_rupees" type="number" step="0.01" defaultValue={paiseToRupees(v.pricePaise)} className="admin-input" placeholder="base" />
+                  <input name="price_rupees" type="text" inputMode="decimal" pattern="[0-9]*[.,]?[0-9]*" defaultValue={paiseToRupees(v.pricePaise)} className="admin-input" placeholder="base" />
                 </label>
                 <label style={{ fontSize: 11, color: "var(--admin-text-dim)", gridColumn: "span 2" }}>
                   Stock
@@ -72,7 +72,7 @@ export function VariantsPanel({ productId, variants }: { productId: number; vari
         </label>
         <label style={{ fontSize: 11, color: "var(--admin-text-dim)" }}>
           Price override (₹)
-          <input name="price_rupees" type="number" step="0.01" className="admin-input" placeholder="use base" />
+          <input name="price_rupees" type="text" inputMode="decimal" pattern="[0-9]*[.,]?[0-9]*" className="admin-input" placeholder="use base" />
         </label>
         <button type="submit" className="admin-btn admin-btn-primary" style={{ gridColumn: "span 2", marginTop: 4 }}>Add variant</button>
       </form>

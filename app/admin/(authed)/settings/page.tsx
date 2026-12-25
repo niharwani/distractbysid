@@ -54,9 +54,9 @@ export default async function SettingsPage() {
                     defaultValue,
                   };
                   if (type === "paise" || type === "bps") {
-                    inputProps.type = "number";
-                    inputProps.step = "0.01";
-                    inputProps.min = "0";
+                    inputProps.type = "text";
+                    inputProps.inputMode = "decimal";
+                    inputProps.pattern = "[0-9]*[.,]?[0-9]*";
                   }
 
                   return (

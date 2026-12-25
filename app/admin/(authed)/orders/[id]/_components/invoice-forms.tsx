@@ -60,7 +60,7 @@ export async function InvoiceSection({ orderId, country }: { orderId: number; co
             </div>
             <div>
               <label className="admin-label" style={{ margin: 0 }}>Amount</label>
-              <input name="amount" className="admin-input" type="number" step="0.01" required style={{ height: 30, fontSize: 12 }} />
+              <input name="amount" className="admin-input" type="text" inputMode="decimal" pattern="[0-9]*[.,]?[0-9]*" required style={{ height: 30, fontSize: 12 }} />
             </div>
           </div>
           <label className="admin-label" style={{ margin: 0 }}>Invoice number (optional)</label>

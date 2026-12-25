@@ -110,12 +110,12 @@ export function DiscountForm({
         {/* Type-specific fields */}
         {type === "percent" && (
           <Field label="Percent off (%)" style={{ marginTop: 12 }}>
-            <input name="value_pct" type="number" step="0.01" min="0" max="100" className="admin-input" defaultValue={initial?.valueBps != null ? (initial.valueBps / 100).toFixed(2) : ""} />
+            <input name="value_pct" type="text" inputMode="decimal" pattern="[0-9]*[.,]?[0-9]*" className="admin-input" defaultValue={initial?.valueBps != null ? (initial.valueBps / 100).toFixed(2) : ""} />
           </Field>
         )}
         {type === "flat" && (
           <Field label="Flat amount off (₹)" style={{ marginTop: 12 }}>
-            <input name="value_rupees" type="number" step="0.01" min="0" className="admin-input" defaultValue={paiseToRupees(initial?.valuePaise)} />
+            <input name="value_rupees" type="text" inputMode="decimal" pattern="[0-9]*[.,]?[0-9]*" className="admin-input" defaultValue={paiseToRupees(initial?.valuePaise)} />
           </Field>
         )}
         {type === "bxgy" && (
@@ -127,7 +127,7 @@ export function DiscountForm({
               <input name="bxgy_get_qty" type="number" min="1" className="admin-input" defaultValue={initial?.bxgyGetQty ?? 1} />
             </Field>
             <Field label="Discount on 'get' (%)">
-              <input name="bxgy_discount_pct" type="number" step="0.01" min="0" max="100" className="admin-input" defaultValue={initial?.bxgyGetDiscountBps != null ? (initial.bxgyGetDiscountBps / 100).toFixed(2) : "100"} />
+              <input name="bxgy_discount_pct" type="text" inputMode="decimal" pattern="[0-9]*[.,]?[0-9]*" className="admin-input" defaultValue={initial?.bxgyGetDiscountBps != null ? (initial.bxgyGetDiscountBps / 100).toFixed(2) : "100"} />
             </Field>
           </div>
         )}
@@ -178,7 +178,7 @@ export function DiscountForm({
         <h3 style={{ margin: "0 0 12px", fontSize: 14, fontWeight: 600, color: "var(--admin-text-muted)", textTransform: "uppercase", letterSpacing: "0.04em" }}>Rules</h3>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12 }}>
           <Field label="Min cart (₹)">
-            <input name="min_cart" type="number" step="0.01" min="0" className="admin-input" defaultValue={paiseToRupees(initial?.minCartPaise)} />
+            <input name="min_cart" type="text" inputMode="decimal" pattern="[0-9]*[.,]?[0-9]*" className="admin-input" defaultValue={paiseToRupees(initial?.minCartPaise)} />
           </Field>
           <Field label="Usage limit total">
             <input name="usage_limit_total" type="number" min="1" className="admin-input" defaultValue={initial?.usageLimitTotal ?? ""} placeholder="unlimited" />

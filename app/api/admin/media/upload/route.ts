@@ -10,6 +10,15 @@ const ACCEPTED_MIMES = new Set([
   "image/webp",
   "image/avif",
   "image/gif",
+  // HEIC/HEIF arrive from iOS. Clients should preprocess to JPEG before upload;
+  // the server still tolerates them so Photon can attempt a decode. If it fails,
+  // the client surfaces the "please switch to Most Compatible" message.
+  "image/heic",
+  "image/heif",
+  // Some mobile browsers send an empty or octet-stream mime for camera-roll
+  // images — we rely on file.name / Photon decode to validate downstream.
+  "application/octet-stream",
+  "",
 ]);
 // 15 MB — Cloudflare Worker request body cap is higher but encoding is CPU-bound
 const MAX_BYTES = 15 * 1024 * 1024;
@@ -45,7 +54,7 @@ export async function POST(req: Request): Promise<Response> {
   if (file.size > MAX_BYTES) {
     return NextResponse.json({ error: `file too large (${(file.size / 1024 / 1024).toFixed(1)} MB; max ${MAX_BYTES / 1024 / 1024} MB)` }, { status: 413 });
   }
-  if (file.type && !ACCEPTED_MIMES.has(file.type)) {
+  if (!ACCEPTED_MIMES.has(file.type)) {
     return NextResponse.json({ error: `unsupported type ${file.type}` }, { status: 415 });
   }
 
@@ -60,7 +69,11 @@ export async function POST(req: Request): Promise<Response> {
     webp = convertToWebp(buf);
   } catch (err) {
     console.error("[upload] photon convert failed:", err);
-    return NextResponse.json({ error: "could not decode image" }, { status: 422 });
+    const hint =
+      file.type === "image/heic" || file.type === "image/heif" || /\.(heic|heif)$/i.test(file.name)
+        ? "HEIC/HEIF not supported — on iPhone go to Settings → Camera → Formats → Most Compatible, then re-upload"
+        : "could not decode image";
+    return NextResponse.json({ error: hint }, { status: 422 });
   }
 
   const key = newR2Key(prefix, "webp");

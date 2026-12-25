@@ -49,10 +49,10 @@ export function ProductForm({
         <h3 style={{ margin: "0 0 12px", fontSize: 14, fontWeight: 600, color: "var(--admin-text-muted)", textTransform: "uppercase", letterSpacing: "0.04em" }}>Pricing &amp; stock</h3>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
           <Field label="Price (₹)">
-            <input name="price_rupees" type="number" step="0.01" className="admin-input" defaultValue={paiseToRupees(initial?.pricePaise)} />
+            <input name="price_rupees" type="text" inputMode="decimal" pattern="[0-9]*[.,]?[0-9]*" className="admin-input" defaultValue={paiseToRupees(initial?.pricePaise)} />
           </Field>
           <Field label="Compare-at (₹)">
-            <input name="compare_at_rupees" type="number" step="0.01" className="admin-input" defaultValue={paiseToRupees(initial?.compareAtPaise)} />
+            <input name="compare_at_rupees" type="text" inputMode="decimal" pattern="[0-9]*[.,]?[0-9]*" className="admin-input" defaultValue={paiseToRupees(initial?.compareAtPaise)} />
           </Field>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginTop: 12 }}>

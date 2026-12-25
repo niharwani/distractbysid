@@ -2,6 +2,7 @@
 
 import { useState, useRef, useTransition } from "react";
 import { resolveMediaUrlSync } from "@/lib/media/url";
+import { preprocessImageForUpload, jpegFilename } from "@/lib/media/client-prep";
 import { attachUploadedMedia, detachMedia, setPrimaryMedia } from "../actions";
 import type { MediaAsset, ProductMedia } from "@/lib/db/schema";
 
@@ -22,26 +23,28 @@ export function MediaGallery({ productId, media, r2PublicUrl }: Props) {
 
   async function uploadFiles(files: FileList | File[]) {
     setError(null);
-    const list = Array.from(files).filter((f) => f.type.startsWith("image/"));
+    // iOS reports HEIC as empty mime sometimes — also allow by extension.
+    const list = Array.from(files).filter(
+      (f) => f.type.startsWith("image/") || /\.(heic|heif|jpe?g|png|webp|avif|gif|bmp)$/i.test(f.name)
+    );
     if (list.length === 0) return;
 
     setUploading(list.length);
     try {
       for (const file of list) {
+        const blob = await preprocessImageForUpload(file);
         const fd = new FormData();
-        fd.append("file", file);
+        fd.append("file", blob, jpegFilename(file.name));
         fd.append("prefix", "products");
         const res = await fetch("/api/admin/media/upload", { method: "POST", body: fd });
         if (!res.ok) {
-          const body = await res.json().catch(() => ({ error: "upload failed" }));
+          const body = await res.json().catch(() => ({ error: `upload failed (${res.status})` }));
           throw new Error(body.error || `upload failed (${res.status})`);
         }
         const data = (await res.json()) as { key: string };
         await attachUploadedMedia(productId, data.key, file.name.replace(/\.[^.]+$/, ""));
       }
-      startTransition(() => {
-        // Nothing — revalidatePath in the action already fetches fresh data.
-      });
+      startTransition(() => {});
     } catch (err) {
       setError(err instanceof Error ? err.message : "upload failed");
     } finally {
@@ -123,7 +126,7 @@ export function MediaGallery({ productId, media, r2PublicUrl }: Props) {
         <input
           ref={fileInputRef}
           type="file"
-          accept="image/*"
+          accept="image/*,.heic,.heif"
           multiple
           style={{ display: "none" }}
           onChange={(e) => {
