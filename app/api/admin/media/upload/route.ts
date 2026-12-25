@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { requireAdminOr401 } from "@/lib/auth/require-admin";
-import { convertToWebp, newR2Key, putWebpToR2 } from "@/lib/media/webp";
+import { convertToWebp, newR2Key } from "@/lib/media/webp";
+
+// Match every other route handler in the app — Workers runtime is workerd via
+// nodejs_compat, and the Next.js build treats this the same across OpenNext.
+export const runtime = "nodejs";
 
 const ACCEPTED_MIMES = new Set([
   "image/jpeg",
@@ -21,6 +25,12 @@ const ACCEPTED_MIMES = new Set([
 ]);
 // 15 MB — Cloudflare Worker request body cap is higher but encoding is CPU-bound
 const MAX_BYTES = 15 * 1024 * 1024;
+// When the client has already handed us a small JPEG/WebP (the normal path now
+// that media-gallery.tsx runs preprocessImageForUpload), skip the Photon decode
+// entirely and PUT the bytes to R2 as-is. Photon's wasm decode is the biggest
+// CPU chunk in the handler — skipping it makes the happy path trivially cheap.
+const FASTPATH_MAX_BYTES = 3 * 1024 * 1024;
+const FASTPATH_MIMES = new Set(["image/jpeg", "image/webp"]);
 
 const ALLOWED_PREFIXES = new Set(["products", "blog", "home", "bulk", "misc"] as const);
 type Prefix = Parameters<typeof newR2Key>[0];
@@ -30,7 +40,7 @@ type Prefix = Parameters<typeof newR2Key>[0];
 //   - file   (required)  the image to convert
 //   - prefix (optional)  one of products / blog / home / bulk / misc; defaults to misc
 //   - alt    (optional)  alt text stored in R2 custom metadata
-// Returns: { key, url, width, height, bytes, mime: "image/webp" }
+// Returns: { key, url, width, height, bytes, mime }
 export async function POST(req: Request): Promise<Response> {
   try {
     try {
@@ -63,8 +73,39 @@ export async function POST(req: Request): Promise<Response> {
     const prefix: Prefix = (ALLOWED_PREFIXES.has(prefixRaw as Prefix) ? prefixRaw : "misc") as Prefix;
     const alt = (form.get("alt") as string | null)?.trim() || undefined;
 
-    const buf = await file.arrayBuffer();
+    const { env } = await getCloudflareContext({ async: true });
+    if (!env.R2) {
+      console.error("[upload] env.R2 binding missing");
+      return NextResponse.json({ error: "R2 binding unavailable" }, { status: 500 });
+    }
 
+    // Fast path — skip Photon when the client already handed us a sane JPEG/WebP.
+    if (FASTPATH_MIMES.has(file.type) && file.size <= FASTPATH_MAX_BYTES) {
+      const ext = file.type === "image/webp" ? "webp" : "jpg";
+      const key = newR2Key(prefix, ext);
+      try {
+        await env.R2.put(key, file.stream(), {
+          httpMetadata: { contentType: file.type },
+          customMetadata: alt ? { alt } : undefined,
+        });
+      } catch (err) {
+        console.error("[upload] R2 put (fastpath) failed:", err);
+        return NextResponse.json({ error: "R2 upload failed" }, { status: 502 });
+      }
+      const url = `${(env.R2_PUBLIC_URL ?? "").replace(/\/$/, "")}/${key}`;
+      return NextResponse.json({
+        key,
+        url,
+        width: null,
+        height: null,
+        bytes: file.size,
+        mime: file.type,
+        alt: alt ?? null,
+      });
+    }
+
+    // Slow path — decode via Photon, re-encode to WebP, PUT to R2.
+    const buf = await file.arrayBuffer();
     let webp: ReturnType<typeof convertToWebp>;
     try {
       webp = convertToWebp(buf);
@@ -77,23 +118,18 @@ export async function POST(req: Request): Promise<Response> {
       return NextResponse.json({ error: hint }, { status: 422 });
     }
 
-    const { env } = await getCloudflareContext({ async: true });
-    if (!env.R2) {
-      console.error("[upload] env.R2 binding missing");
-      return NextResponse.json({ error: "R2 binding unavailable" }, { status: 500 });
-    }
-
     const key = newR2Key(prefix, "webp");
     try {
-      await putWebpToR2(key, webp.bytes, { alt });
+      await env.R2.put(key, webp.bytes, {
+        httpMetadata: { contentType: "image/webp" },
+        customMetadata: alt ? { alt } : undefined,
+      });
     } catch (err) {
       console.error("[upload] R2 put failed:", err);
       return NextResponse.json({ error: "R2 upload failed" }, { status: 502 });
     }
 
-    const publicBase = env.R2_PUBLIC_URL ?? "";
-    const url = `${publicBase.replace(/\/$/, "")}/${key}`;
-
+    const url = `${(env.R2_PUBLIC_URL ?? "").replace(/\/$/, "")}/${key}`;
     return NextResponse.json({
       key,
       url,
