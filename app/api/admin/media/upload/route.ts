@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { requireAdminOr401 } from "@/lib/auth/require-admin";
 import { convertToWebp, newR2Key, putWebpToR2 } from "@/lib/media/webp";
-
-export const runtime = "nodejs";
 
 const ACCEPTED_MIMES = new Set([
   "image/jpeg",
@@ -34,66 +33,81 @@ type Prefix = Parameters<typeof newR2Key>[0];
 // Returns: { key, url, width, height, bytes, mime: "image/webp" }
 export async function POST(req: Request): Promise<Response> {
   try {
-    await requireAdminOr401();
-  } catch (res) {
-    if (res instanceof Response) return res;
-    throw res;
-  }
+    try {
+      await requireAdminOr401();
+    } catch (res) {
+      if (res instanceof Response) return res;
+      throw res;
+    }
 
-  let form: FormData;
-  try {
-    form = await req.formData();
-  } catch {
-    return NextResponse.json({ error: "expected multipart/form-data" }, { status: 400 });
-  }
+    let form: FormData;
+    try {
+      form = await req.formData();
+    } catch (err) {
+      console.error("[upload] formData parse failed:", err);
+      return NextResponse.json({ error: "expected multipart/form-data" }, { status: 400 });
+    }
 
-  const file = form.get("file");
-  if (!(file instanceof File)) {
-    return NextResponse.json({ error: "missing file field" }, { status: 400 });
-  }
-  if (file.size > MAX_BYTES) {
-    return NextResponse.json({ error: `file too large (${(file.size / 1024 / 1024).toFixed(1)} MB; max ${MAX_BYTES / 1024 / 1024} MB)` }, { status: 413 });
-  }
-  if (!ACCEPTED_MIMES.has(file.type)) {
-    return NextResponse.json({ error: `unsupported type ${file.type}` }, { status: 415 });
-  }
+    const file = form.get("file");
+    if (!(file instanceof File)) {
+      return NextResponse.json({ error: "missing file field" }, { status: 400 });
+    }
+    if (file.size > MAX_BYTES) {
+      return NextResponse.json({ error: `file too large (${(file.size / 1024 / 1024).toFixed(1)} MB; max ${MAX_BYTES / 1024 / 1024} MB)` }, { status: 413 });
+    }
+    if (!ACCEPTED_MIMES.has(file.type)) {
+      return NextResponse.json({ error: `unsupported type ${file.type}` }, { status: 415 });
+    }
 
-  const prefixRaw = String(form.get("prefix") ?? "misc");
-  const prefix: Prefix = (ALLOWED_PREFIXES.has(prefixRaw as Prefix) ? prefixRaw : "misc") as Prefix;
-  const alt = (form.get("alt") as string | null)?.trim() || undefined;
+    const prefixRaw = String(form.get("prefix") ?? "misc");
+    const prefix: Prefix = (ALLOWED_PREFIXES.has(prefixRaw as Prefix) ? prefixRaw : "misc") as Prefix;
+    const alt = (form.get("alt") as string | null)?.trim() || undefined;
 
-  const buf = await file.arrayBuffer();
+    const buf = await file.arrayBuffer();
 
-  let webp: ReturnType<typeof convertToWebp>;
-  try {
-    webp = convertToWebp(buf);
+    let webp: ReturnType<typeof convertToWebp>;
+    try {
+      webp = convertToWebp(buf);
+    } catch (err) {
+      console.error("[upload] photon convert failed:", err);
+      const hint =
+        file.type === "image/heic" || file.type === "image/heif" || /\.(heic|heif)$/i.test(file.name)
+          ? "HEIC/HEIF not supported — on iPhone go to Settings → Camera → Formats → Most Compatible, then re-upload"
+          : "could not decode image";
+      return NextResponse.json({ error: hint }, { status: 422 });
+    }
+
+    const { env } = await getCloudflareContext({ async: true });
+    if (!env.R2) {
+      console.error("[upload] env.R2 binding missing");
+      return NextResponse.json({ error: "R2 binding unavailable" }, { status: 500 });
+    }
+
+    const key = newR2Key(prefix, "webp");
+    try {
+      await putWebpToR2(key, webp.bytes, { alt });
+    } catch (err) {
+      console.error("[upload] R2 put failed:", err);
+      return NextResponse.json({ error: "R2 upload failed" }, { status: 502 });
+    }
+
+    const publicBase = env.R2_PUBLIC_URL ?? "";
+    const url = `${publicBase.replace(/\/$/, "")}/${key}`;
+
+    return NextResponse.json({
+      key,
+      url,
+      width: webp.width,
+      height: webp.height,
+      bytes: webp.byteLength,
+      mime: "image/webp",
+      alt: alt ?? null,
+    });
   } catch (err) {
-    console.error("[upload] photon convert failed:", err);
-    const hint =
-      file.type === "image/heic" || file.type === "image/heif" || /\.(heic|heif)$/i.test(file.name)
-        ? "HEIC/HEIF not supported — on iPhone go to Settings → Camera → Formats → Most Compatible, then re-upload"
-        : "could not decode image";
-    return NextResponse.json({ error: hint }, { status: 422 });
+    // Top-level safety net — any unexpected throw becomes an actionable JSON
+    // response instead of a generic 500 that the UI can't explain.
+    console.error("[upload] unhandled error:", err);
+    const msg = err instanceof Error ? err.message : String(err);
+    return NextResponse.json({ error: `server error: ${msg}` }, { status: 500 });
   }
-
-  const key = newR2Key(prefix, "webp");
-  try {
-    await putWebpToR2(key, webp.bytes, { alt });
-  } catch (err) {
-    console.error("[upload] R2 put failed:", err);
-    return NextResponse.json({ error: "R2 upload failed" }, { status: 502 });
-  }
-
-  const { env } = await (await import("@opennextjs/cloudflare")).getCloudflareContext({ async: true });
-  const url = `${env.R2_PUBLIC_URL.replace(/\/$/, "")}/${key}`;
-
-  return NextResponse.json({
-    key,
-    url,
-    width: webp.width,
-    height: webp.height,
-    bytes: webp.byteLength,
-    mime: "image/webp",
-    alt: alt ?? null,
-  });
 }
