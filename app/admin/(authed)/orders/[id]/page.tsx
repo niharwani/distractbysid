@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getDb } from "@/lib/db/client";
 import { getOrderById } from "@/lib/orders/queries";
 import { ORDER_STATUSES, STATUS_COLOR, STATUS_LABEL, formatDateTime, formatINR } from "@/lib/orders/format";
@@ -15,6 +16,8 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
   const db = await getDb();
   const order = await getOrderById(db, id);
   if (!order) notFound();
+  const { env } = await getCloudflareContext({ async: true });
+  const r2PublicUrl = env.R2_PUBLIC_URL ?? "";
 
   return (
     <>
@@ -44,7 +47,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
                       <div style={{ width: 44, height: 44, borderRadius: 4, background: "var(--admin-surface-2)", overflow: "hidden" }}>
                         {it.imageSnapshot && (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={resolveMediaUrlSync(it.imageSnapshot)} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                          <img src={resolveMediaUrlSync(it.imageSnapshot, r2PublicUrl)} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                         )}
                       </div>
                     </td>

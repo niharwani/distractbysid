@@ -19,7 +19,7 @@ function fmtINR(paise: number): string {
   return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(paise / 100);
 }
 
-export function ProductsTable({ rows }: { rows: ProductListRow[] }) {
+export function ProductsTable({ rows, r2PublicUrl }: { rows: ProductListRow[]; r2PublicUrl: string }) {
   const [selected, setSelected] = useState<Set<number>>(new Set());
   const [pending, startTransition] = useTransition();
   const [newStatus, setNewStatus] = useState("");
@@ -157,7 +157,7 @@ export function ProductsTable({ rows }: { rows: ProductListRow[] }) {
                   <div style={{ width: 44, height: 44, borderRadius: 4, background: "var(--admin-surface-2)", overflow: "hidden", display: "grid", placeItems: "center" }}>
                     {p.primaryStorageKey ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={resolveMediaUrlSync(p.primaryStorageKey)} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                      <img src={resolveMediaUrlSync(p.primaryStorageKey, r2PublicUrl)} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                     ) : (
                       <span style={{ fontSize: 10, color: "var(--admin-text-dim)" }}>no img</span>
                     )}

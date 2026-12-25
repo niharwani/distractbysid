@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { and, desc, eq, inArray, like, or, sql } from "drizzle-orm";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getDb } from "@/lib/db/client";
 import { mediaAssets, productMedia, products } from "@/lib/db/schema";
 import { resolveMediaUrlSync } from "@/lib/media/url";
@@ -25,6 +26,8 @@ export default async function InventoryListPage({ searchParams }: PageProps) {
   const pageSize = 25;
 
   const db = await getDb();
+  const { env } = await getCloudflareContext({ async: true });
+  const r2PublicUrl = env.R2_PUBLIC_URL ?? "";
 
   const filters = [];
   if (q) {
@@ -137,7 +140,7 @@ export default async function InventoryListPage({ searchParams }: PageProps) {
                       <div style={{ width: 40, height: 40, borderRadius: 4, background: "var(--admin-surface-2)", overflow: "hidden" }}>
                         {p.storageKey && (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={resolveMediaUrlSync(p.storageKey)} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                          <img src={resolveMediaUrlSync(p.storageKey, r2PublicUrl)} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                         )}
                       </div>
                     </td>

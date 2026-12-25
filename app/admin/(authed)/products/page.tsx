@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getDb } from "@/lib/db/client";
 import { listProducts } from "@/lib/db/queries/products";
 import type { ProductStatus } from "@/lib/db/schema";
@@ -24,6 +25,7 @@ export default async function ProductsListPage({ searchParams }: PageProps) {
   const page     = Number.parseInt(sp.page ?? "1", 10) || 1;
 
   const db = await getDb();
+  const { env } = await getCloudflareContext({ async: true });
   const { rows, total, pageSize } = await listProducts(db, { q, category, status, page });
 
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
@@ -69,7 +71,7 @@ export default async function ProductsListPage({ searchParams }: PageProps) {
           </div>
         </form>
 
-        <ProductsTable rows={rows} />
+        <ProductsTable rows={rows} r2PublicUrl={env.R2_PUBLIC_URL ?? ""} />
 
         {totalPages > 1 && (
           <div style={{ display: "flex", gap: 8, justifyContent: "center", alignItems: "center", marginTop: 16, fontSize: 13, color: "var(--admin-text-muted)" }}>
