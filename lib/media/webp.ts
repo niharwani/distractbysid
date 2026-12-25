@@ -1,6 +1,10 @@
-// Resolves to workerd / node / edge-light via conditional exports — matches
-// the current runtime. OpenNext on Cloudflare picks workerd.
-import { PhotonImage, resize, SamplingFilter } from "@cf-wasm/photon";
+// Photon is loaded **lazily** — a static top-level import triggers wasm
+// compilation at module load, which Cloudflare Workers rejects with
+// `CompileError: WebAssembly.Module(): Wasm code generation disallowed by
+// embedder`. That kills every route that transitively imports this file,
+// even routes that never call convertToWebp. Deferring the import means
+// the wasm only initialises inside the slow-path functions below, so
+// callers that only need newR2Key / isR2Key / putWebpToR2 stay cheap.
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 // Max dimension we'll serve. Product photography gets scaled to this width
@@ -14,12 +18,20 @@ export interface WebpResult {
   byteLength: number;
 }
 
+type PhotonModule = typeof import("@cf-wasm/photon");
+let photonPromise: Promise<PhotonModule> | null = null;
+function loadPhoton(): Promise<PhotonModule> {
+  if (!photonPromise) photonPromise = import("@cf-wasm/photon");
+  return photonPromise;
+}
+
 // Convert an arbitrary image (JPEG / PNG / GIF / WebP / AVIF buffer) to WebP.
 // Resizes proportionally down to `maxWidth` if the source is larger.
-export function convertToWebp(
+export async function convertToWebp(
   input: ArrayBuffer | Uint8Array,
   opts: { maxWidth?: number } = {}
-): WebpResult {
+): Promise<WebpResult> {
+  const { PhotonImage, resize, SamplingFilter } = await loadPhoton();
   const maxWidth = opts.maxWidth ?? DEFAULT_MAX_WIDTH;
   const bytes = input instanceof ArrayBuffer ? new Uint8Array(input) : input;
 
@@ -57,7 +69,7 @@ export async function fetchAndConvertToWebp(
   if (!res.ok) throw new Error(`fetch ${url} → ${res.status} ${res.statusText}`);
   const sourceContentType = res.headers.get("content-type");
   const buf = await res.arrayBuffer();
-  const out = convertToWebp(buf, opts);
+  const out = await convertToWebp(buf, opts);
   return { ...out, sourceContentType };
 }
 

@@ -106,9 +106,9 @@ export async function POST(req: Request): Promise<Response> {
 
     // Slow path — decode via Photon, re-encode to WebP, PUT to R2.
     const buf = await file.arrayBuffer();
-    let webp: ReturnType<typeof convertToWebp>;
+    let webp: Awaited<ReturnType<typeof convertToWebp>>;
     try {
-      webp = convertToWebp(buf);
+      webp = await convertToWebp(buf);
     } catch (err) {
       console.error("[upload] photon convert failed:", err);
       const hint =
